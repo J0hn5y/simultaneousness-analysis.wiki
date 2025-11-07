@@ -1,15 +1,12 @@
 # Workspaces
-* organize large codebases by splitting them into multiple packages with common dependencies.
-* each package defines its own pyproject.toml, but the workspace shares a single lockfile, ensuring that the workspace operates with a consistent set of dependencies.
-* are intended to facilitate the development of multiple interconnected packages within a single repository. 
-* enforce isolation and separation of concerns
-* are not suited for cases in which members have conflicting requirements, or desire a separate virtual environment for each member
+
+UV workspaces let you split a large codebase into multiple packages that share one lockfile for consistent dependencies. Each package keeps its own pyproject.toml, but the workspace ensures cohesion across them. They’re designed for developing interconnected packages in a single repo while maintaining isolation and separation of concerns. However, they don’t fit well when packages need conflicting requirements or fully separate virtual environments.
+
 
 ## Example: Project Structure and pyproject toml
-* root project with a series of accompanying libraries
-* the example has a root at albatross, with two libraries (bird-feeder and seeds) in the packages directory
+The project structure consists of root project with a series of accompanying libraries. The example below shows this structure and therefore has root at albatross, with two libraries (bird-feeder and seeds) in the packages directory
 
-pyproject.toml
+### pyproject.toml
 ```
 [project]
 name = "albatross"
@@ -25,7 +22,7 @@ members = ["packages/*"]
 exclude = ["packages/seeds"]
 ```
 
-Project structure
+### Project structure
 ```
 albatross
 ├── packages
